@@ -1,0 +1,22 @@
+.ubunclip-content {
+    width: 23em;
+    spacing: 0.5em;
+}
+.ubunclip-scroll {
+    max-height: 18em;
+}
+.ubunclip-results {
+    spacing: 2px;
+}
+.ubunclip-result {
+    border-radius: 8px;
+    padding: 0.45em 0.65em;
+}
+.ubunclip-result:hover,
+.ubunclip-result:focus,
+.ubunclip-result:selected {
+    background-color: rgba(127, 127, 127, 0.28);
+}
+.ubunclip-empty {
+    padding: 0.65em;
+}

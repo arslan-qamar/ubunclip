@@ -1,0 +1,8 @@
+{
+  "uuid": "ubunclip@arslan",
+  "name": "Ubunclip",
+  "description": "Search and paste recent text from the GNOME clipboard. History stays in memory by default.",
+  "shell-version": ["48", "49", "50"],
+  "settings-schema": "org.gnome.shell.extensions.ubunclip",
+  "version": 1
+}
