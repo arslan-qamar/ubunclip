@@ -1,0 +1,23 @@
+# Keep GitHub Actions and development dependencies up to date.
+# Dependabot opens pull requests; the CI workflow validates them
+# before they can be merged. This covers the pinned Action SHAs in
+# .github/workflows as well as the npm development dependencies.
+version: 2
+updates:
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: 'chore(ci)'
+
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: 'chore(deps)'

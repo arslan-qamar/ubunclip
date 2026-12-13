@@ -1,0 +1,20 @@
+{
+  "name": "ubunclip",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Native GNOME Shell clipboard history extension. Development tooling only; the extension itself has no runtime dependencies.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "make lint",
+    "test": "make test",
+    "validate": "make validate",
+    "build": "make build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0"
+  }
+}

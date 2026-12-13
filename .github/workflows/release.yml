@@ -1,0 +1,145 @@
+# Continuous delivery for Ubunclip.
+#
+# Triggered by semantic-version tags (vX.Y.Z). Runs the full CI
+# validation and tests, verifies that the tag matches
+# metadata.json "version-name", packages the extension, generates a
+# build-provenance attestation and publishes a GitHub Release with
+# the extension ZIP and its SHA-256 checksum.
+#
+# No secrets are required: publication uses the automatic
+# GITHUB_TOKEN, scoped per job to the minimum it needs. The build job
+# can attest but cannot publish; the publish job can publish but
+# cannot attest. GNOME Extensions website submission is deliberately
+# NOT part of this workflow — see docs/ci-cd.md.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+# Never cancel a release in flight, and never run two releases of the
+# same tag at once.
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  build:
+    name: Validate, test, build and attest
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            gjs gnome-shell libglib2.0-bin python3
+
+      - name: Install development dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Lint JavaScript
+        run: make lint
+
+      # Fails the release if the tag does not match
+      # metadata.json "version-name" or has no CHANGELOG.md section.
+      - name: Validate metadata, structure, schemas and tag
+        run: make validate TAG="${{ github.ref_name }}"
+
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=high
+
+      - name: Run unit and GJS smoke tests
+        run: make test
+
+      - name: Build extension ZIP and checksum
+        run: make build
+
+      - name: Generate build provenance attestation
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*.shell-extension.zip
+
+      - name: Upload release package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-package
+          path: |
+            dist/*.shell-extension.zip
+            dist/*.shell-extension.zip.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish GitHub Release
+    needs: [build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download release package
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-package
+          path: dist
+
+      - name: Publish release with generated notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          TAG="${{ github.ref_name }}"
+
+          # Refuse to publish anything whose checksum does not verify.
+          (cd dist && sha256sum -c *.sha256)
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; uploading assets."
+            gh release upload "$TAG" dist/*.shell-extension.zip \
+              dist/*.shell-extension.zip.sha256 --clobber
+          else
+            gh release create "$TAG" \
+              --title "Ubunclip ${TAG}" \
+              --generate-notes \
+              --verify-tag \
+              dist/*.shell-extension.zip \
+              dist/*.shell-extension.zip.sha256
+          fi
+
+          # Append installation instructions to the generated notes.
+          gh release view "$TAG" --json body --jq .body > release-notes.md
+          cat >> release-notes.md <<'EOF'
+
+          ---
+
+          ## Install
+
+          Download `ubunclip@arslan.shell-extension.zip`, verify it with
+          `sha256sum -c ubunclip@arslan.shell-extension.zip.sha256`, then run:
+
+          ```sh
+          gnome-extensions install --force ubunclip@arslan.shell-extension.zip
+          gnome-extensions enable ubunclip@arslan
+          ```
+
+          Log out and back in if GNOME Shell does not discover the extension
+          immediately. To remove it again, run
+          `gnome-extensions uninstall ubunclip@arslan`.
+          EOF
+          gh release edit "$TAG" --notes-file release-notes.md
