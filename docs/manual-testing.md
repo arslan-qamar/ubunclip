@@ -33,6 +33,10 @@ echo "$XDG_SESSION_TYPE"        # expect: wayland
 
 - [ ] Fresh install from a release ZIP:
       `gnome-extensions install --force ubunclip@arslan.shell-extension.zip`
+- [ ] Fresh install from the Ubuntu `.deb`:
+      `sudo apt install ./ubunclip_<version>_all.deb`, then log out and back in,
+      enable the extension, and confirm preferences load. Remove it with
+      `sudo apt remove ubunclip` after testing.
       succeeds; after re-login, `gnome-extensions enable ubunclip@arslan`
       succeeds and the clipboard icon appears in the top bar.
 - [ ] Fresh install from source: `make install` succeeds with the same result.

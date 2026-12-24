@@ -4,7 +4,7 @@
 
 SHELL := /bin/bash
 
-.PHONY: help lint test validate build install uninstall clean
+.PHONY: help lint test validate build build-deb install uninstall clean
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  make %-11s %s\n", $$1, $$2}'
@@ -31,6 +31,9 @@ validate: ## Validate metadata, structure, schemas and imports (optional: TAG=v1
 
 build: ## Build the distributable extension ZIP and checksum into dist/
 	./scripts/build.sh
+
+build-deb: build ## Build the Ubuntu .deb and checksum into dist/
+	./scripts/build-deb.sh
 
 install: ## Build and install into the current user session
 	./scripts/install.sh

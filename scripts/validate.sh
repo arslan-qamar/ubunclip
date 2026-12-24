@@ -34,11 +34,11 @@ for f in extension.js prefs.js history.js metadata.json stylesheet.css \
          eslint.config.js \
          .github/workflows/ci.yml .github/workflows/release.yml \
          .github/dependabot.yml \
-         scripts/build.sh scripts/install.sh scripts/uninstall.sh scripts/validate.sh \
+         scripts/build.sh scripts/build-deb.sh scripts/install.sh scripts/uninstall.sh scripts/validate.sh \
          tests/history.test.js tests/gjs-smoke.js; do
     [ -f "$f" ] || fail "missing required file: $f"
 done
-for f in scripts/build.sh scripts/install.sh scripts/uninstall.sh scripts/validate.sh; do
+for f in scripts/build.sh scripts/build-deb.sh scripts/install.sh scripts/uninstall.sh scripts/validate.sh; do
     [ -x "$f" ] || fail "script is not executable: $f (chmod +x $f)"
 done
 

@@ -6,14 +6,17 @@ Ubunclip is a native GNOME Shell clipboard history extension for GNOME Shell 50 
 
 ## Install from a release
 
-Download `ubunclip@arslan.shell-extension.zip` from the [GitHub Release](https://github.com/arslan-qamar/ubunclip/releases), verify it against the `.sha256` file (`sha256sum -c ubunclip@arslan.shell-extension.zip.sha256`), then run:
+Starting with v1.0.1, on Ubuntu 26.04 with GNOME Shell 50, download the `ubunclip_1.0.1_all.deb` asset from the [GitHub releases](https://github.com/arslan-qamar/ubunclip/releases). In the download directory, run:
 
 ```sh
-gnome-extensions install --force ubunclip@arslan.shell-extension.zip
-gnome-extensions enable ubunclip@arslan
+sudo apt install ./ubunclip_1.0.1_all.deb
 ```
 
-Log out and back in so GNOME Shell discovers the extension if it does not appear immediately. To uninstall later: `gnome-extensions uninstall ubunclip@arslan`.
+For later releases, use that release's version in the filename. Log out and back in, then enable **Ubunclip** in the Extensions app or run `gnome-extensions enable ubunclip@arslan`. To remove the package, run `sudo apt remove ubunclip`.
+
+For a per-user installation, download `ubunclip@arslan.shell-extension.zip` and its `.sha256` file from the same release. Run `sha256sum -c ubunclip@arslan.shell-extension.zip.sha256`, then `gnome-extensions install --force ubunclip@arslan.shell-extension.zip`. Log out and back in before enabling it if GNOME Shell does not discover it immediately.
+
+The existing [v1.0.0 release](https://github.com/arslan-qamar/ubunclip/releases/tag/v1.0.0) has only source archives because its release job failed. For that release, extract **Source code (zip)** or **Source code (tar.gz)** and run `make install` from the extracted directory. This requires `sudo apt install gnome-shell python3`.
 
 ## Install from source
 
@@ -50,11 +53,12 @@ Prerequisites: Node ≥ 20 (development tooling only), Python 3, and `sudo apt i
 | `make test` | Unit tests (Node) plus a GJS smoke test |
 | `make validate` | Metadata, structure, GSettings schema and supported-version checks |
 | `make build` | Build `dist/ubunclip@arslan.shell-extension.zip` and its SHA-256 checksum |
+| `make build-deb` | Build the extension ZIP and Ubuntu `.deb` package with checksums |
 | `make install` | Build and install into the current user session |
 | `make uninstall` | Disable and remove the extension |
 | `make clean` | Remove build artifacts |
 
-The same `make` targets run in CI: every pull request is linted, validated, tested and audited, and the extension package is built as a workflow artifact. Pushing a `vX.Y.Z` tag that matches `version-name` in `metadata.json` publishes a GitHub Release with the ZIP, checksums and a build-provenance attestation. Details, design decisions and limitations: [docs/ci-cd.md](docs/ci-cd.md).
+The same `make` targets run in CI: every pull request is linted, validated, tested and audited, and the extension package is built as a workflow artifact. Pushing a `vX.Y.Z` tag that matches `version-name` in `metadata.json` publishes a GitHub Release with the ZIP, `.deb`, checksums and a build-provenance attestation. Details, design decisions and limitations: [docs/ci-cd.md](docs/ci-cd.md).
 
 Tests that need a live GNOME session (installation, clipboard behaviour in real applications, keyboard shortcuts, paste-back) are manual — see the [manual testing checklist](docs/manual-testing.md). They are not run by CI, which has no GNOME session.
 

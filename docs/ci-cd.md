@@ -38,6 +38,7 @@ contain no build logic of their own.
 | `make test` | Node unit tests for `history.js`, then the GJS smoke test if `gjs` is present (warns and says "skipped" — never "passed" — if it is not) |
 | `make validate` | Structure, metadata, schema (`glib-compile-schemas --strict`), settings-key cross-checks, import allowlist, no-runtime-dependencies; with `TAG=vX.Y.Z` also release-tag consistency |
 | `make build` | `gnome-extensions pack` into `dist/`, ZIP allowlist check, SHA-256 sidecar |
+| `make build-deb` | Build the ZIP and a system-wide Ubuntu package with a compiled schema and SHA-256 sidecar |
 | `make install` / `make uninstall` | Install/uninstall in the current user session (`--purge` for `scripts/uninstall.sh` also removes saved history and settings) |
 | `make clean` | Removes `dist/`, stray ZIPs and the compiled schema |
 
@@ -60,7 +61,7 @@ Jobs (all on GitHub-hosted `ubuntu-24.04`):
 2. **security** — `npm audit --audit-level=high` over the full
    lockfile, including development dependencies (they execute on
    developer machines even though they never ship).
-3. **build** (needs 1+2) — `make build`, ZIP uploaded as a 7-day
+3. **build** (needs 1+2) — `make build-deb`, ZIP and `.deb` uploaded as a 7-day
    workflow artifact.
 
 `ubuntu-24.04` is used for its *tooling* (Node, GJS, glib,
@@ -81,7 +82,7 @@ least privilege each:
 2. **publish** (`contents: write` only) — verifies the SHA-256
    checksum, creates (or, on re-run, updates) the GitHub Release with
    GitHub-generated release notes plus an installation section, and
-   attaches the ZIP and checksum file. Publication uses the automatic
+   attaches the ZIP, `.deb` and checksum files. Publication uses the automatic
    `GITHUB_TOKEN`; no long-lived credentials exist anywhere.
 
 Failed validation, tests or audits prevent publication because the

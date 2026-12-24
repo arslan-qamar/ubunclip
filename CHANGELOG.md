@@ -10,6 +10,18 @@ before a tag can be published.
 
 ## [Unreleased]
 
+## [1.0.1]
+
+### Fixed
+
+- Release packaging and installation instructions.
+
+### Added
+
+- Debian package for system-wide installation on Ubuntu 26.04.
+
+## [1.0.0]
+
 ### Added
 
 - Clipboard history panel with search, keyboard navigation and paste-back.

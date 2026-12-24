@@ -100,8 +100,8 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             gnome-shell libglib2.0-bin python3
 
-      - name: Build extension ZIP
-        run: make build
+      - name: Build extension ZIP and Debian package
+        run: make build-deb
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -110,5 +110,7 @@ jobs:
           path: |
             dist/*.shell-extension.zip
             dist/*.shell-extension.zip.sha256
+            dist/*.deb
+            dist/*.deb.sha256
           if-no-files-found: error
           retention-days: 7
