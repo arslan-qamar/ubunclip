@@ -12,7 +12,7 @@ Starting with v1.0.1, on Ubuntu 26.04 with GNOME Shell 50, download the `ubuncli
 sudo apt install ./ubunclip_1.0.1_all.deb
 ```
 
-For later releases, use that release's version in the filename. Log out and back in, then enable **Ubunclip** in the Extensions app or run `gnome-extensions enable ubunclip@arslan`. To remove the package, run `sudo apt remove ubunclip`.
+For later releases, use that release's version in the filename. Enable **Ubunclip** in the Extensions app or run `gnome-extensions enable ubunclip@arslan`. If GNOME does not list the extension yet, log out and back in, then enable it. To remove the package, run `sudo apt remove ubunclip`.
 
 For a per-user installation, download `ubunclip@arslan.shell-extension.zip` and its `.sha256` file from the same release. Run `sha256sum -c ubunclip@arslan.shell-extension.zip.sha256`, then `gnome-extensions install --force ubunclip@arslan.shell-extension.zip`. Log out and back in before enabling it if GNOME Shell does not discover it immediately.
 

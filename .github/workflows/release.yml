@@ -135,8 +135,9 @@ jobs:
 
           On Ubuntu 26.04, download `ubunclip_VERSION_all.deb` and install it with
           `sudo apt install ./ubunclip_VERSION_all.deb` (replace VERSION with the release version).
-          Log out and back in, then enable Ubunclip in Extensions or run
-          `gnome-extensions enable ubunclip@arslan`.
+          Enable Ubunclip in Extensions or run
+          `gnome-extensions enable ubunclip@arslan`. If GNOME does not list it yet,
+          log out and back in, then enable it.
 
           Alternatively, download `ubunclip@arslan.shell-extension.zip`, verify it with
           `sha256sum -c ubunclip@arslan.shell-extension.zip.sha256`, then run:
